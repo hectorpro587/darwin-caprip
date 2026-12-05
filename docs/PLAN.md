@@ -49,7 +49,7 @@ bootloader unlocked (`verifiedbootstate=orange`).
 | Modem | integrated Qualcomm X11 LTE | device tree |
 | OS now | LineageOS 24.0, Android 17, `userdebug`, no root (`adb root` disabled) | `adb shell getprop` |
 | Bootloader | unlocked (`verifiedbootstate=orange`, `bl_state=2`) | `adb shell getprop` |
-| Tracker | device **not tracked**; catalog has `moto g(30)` / `caprip` | `catalog "moto g30"` |
+| Tracker | registered as `moto-g-30`; repo `hectorpro587/darwin-caprip` | `repo-add` / `status-get` |
 
 ---
 
@@ -290,16 +290,15 @@ never marks an area `works`.
 
 ## 10. Approval checklist
 
-- [ ] **Repo name/owner:** `hectorpro587/darwin-caprip` (or another name).
-- [ ] **Base:** HakiOS `common` + OpenCore (recommended), not citrus/Mu-Silicium.
-- [ ] **Tracker updates:** `ask` (recommended), `auto`, or `off`.
-- [ ] **Tracker posts:** `ask` (recommended), `auto`, or `off`.
-- [ ] **Root:** USB-only logs first (recommended); enable root/Magisk only if `logdump` is needed.
-- [ ] **Auth:** install a portable `gh` and run `gh auth login` (recommended), or set `TRACKER_TOKEN`
-      in the environment outside chat.
-- [ ] **Installs:** rustup to `~/.cargo` (no sudo), portable `gh` to `~/.local/bin` (no sudo); no apt
-      unless a package is actually missing.
-- [ ] **Proceed with Phase 0** (create repo, CLI, docs, first commit; no phone writes).
+- [x] **Repo name/owner:** `hectorpro587/darwin-caprip`.
+- [x] **Base:** HakiOS `common` + OpenCore, not citrus/Mu-Silicium.
+- [x] **Tracker updates:** `ask`.
+- [x] **Tracker posts:** `ask`.
+- [x] **Root:** USB-only logs first; enable root/Magisk only if `logdump` is needed.
+- [x] **Auth:** portable `gh` installed and logged in as `hectorpro587`.
+- [x] **Installs:** rustup to `~/.cargo` (no sudo), portable `gh` to `~/.local/bin` (no sudo).
+- [x] **Proceed with Phase 0** (repo, CLI, docs, first commit; no phone writes).
 
-Once approved, Phase 0 starts with the repo skeleton and the CLI, and stops again before the first
-`fastboot boot`.
+Approved 2026-12-05. Phase 0 is complete: the repo is public, the first commit is pushed, and the
+tracker has `moto-g-30` with honest `in-progress` states. Phase 1 starts with the caprip-aware
+loader/kernel build and the QEMU proof, and stops again before the first `fastboot boot`.

@@ -48,7 +48,8 @@ Only after the repo is pushed and its URL exists:
   --base oosexgang/xnu-opencore --relation uses --note "..."
 ```
 
-`repo-add --new-device` prints the device slug. Use that slug for every later command.
+`repo-add --new-device` prints the device slug. Use that slug for every later command. For this
+port the slug is **`moto-g-30`** and the repo is **`hectorpro587/darwin-caprip`**.
 
 ## Honest states
 

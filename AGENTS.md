@@ -85,10 +85,12 @@ git grep -nE 'ion_[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,}' -- . ':!docs' || true
 - Every command needs `TRACKER_URL=https://hackios.appaiproxy.com`.
 - Login: `node cli.mjs login` (GitHub gist proof via `gh`) or `TRACKER_TOKEN` set outside chat.
   Never paste a token into a command that is shown or committed.
-- Device slug: the tracker catalog already lists `moto g(30)` / `caprip`, but it is **not tracked**
-  until the repo exists and is pushed.
+- Repo: `hectorpro587/darwin-caprip` (public).
+- Device slug: `moto-g-30` (registered 2026-12-05; the catalog now shows it as tracked).
 
-### First registration (after the first push)
+### Registration (done 2026-12-05)
+
+These commands were already run successfully; keep them as the reference for a fresh tracker.
 
 ```sh
 export TRACKER_URL=https://hackios.appaiproxy.com
@@ -109,7 +111,7 @@ export CLI="$HOME/.local/share/iosonand/cli.mjs"
 Then set honest starting states (`in-progress`, not `works`):
 
 ```sh
-"$NODE" "$CLI" status-set <slug> boot in-progress \
+"$NODE" "$CLI" status-set moto-g-30 boot in-progress \
   --detail "port started; caprip-aware loader/kernel not booted yet" --source <pushed commit URL>
 ```
 

@@ -4,6 +4,9 @@ Bringing Apple's Darwin (XNU kernel + iOS user space) to the **motorola moto g(3
 XT2129-1, codename `caprip`, Snapdragon 662 (SM6115, `bengal`), Adreno 610, 4 GB RAM,
 720×1600 @ 90 Hz, eMMC — using **HakiOS** and **HakiOS OpenCore**.
 
+Repository: <https://github.com/hectorpro587/darwin-caprip>
+Tracker: <https://hackios.appaiproxy.com> (device slug `moto-g-30`)
+
 **Status (2026-12-05): port started. Nothing has booted on the phone yet.**
 
 | Item | State |
@@ -15,7 +18,7 @@ XT2129-1, codename `caprip`, Snapdragon 662 (SM6115, `bengal`), Adreno 610, 4 GB
 | QEMU proof | not run |
 | Phone boot (RAM only) | not attempted |
 | Touch / GPU / Wi-Fi / audio | not started |
-| Tracker repo/device | not registered yet |
+| Tracker repo/device | registered: `hectorpro587/darwin-caprip` → `moto-g-30` |
 
 ## Safety
 
@@ -82,6 +85,7 @@ The HakiOS kernel checkout, the OpenCore checkout and the XNU build tree stay **
 
 ## Tracker
 
-The port is tracked on the iOSOnAnd tracker at <https://hackios.appaiproxy.com>. The repo and
-device are registered after the first push; see `AGENTS.md` and
+The port is tracked on the iOSOnAnd tracker at <https://hackios.appaiproxy.com> as device
+`moto-g-30`, repo `hectorpro587/darwin-caprip`. The initial `in-progress` states are honest:
+nothing has booted on the phone yet. See `AGENTS.md` and
 `.claude/skills/iosonand-tracker/SKILL.md`.
