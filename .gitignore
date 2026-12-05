@@ -1,0 +1,62 @@
+# Secrets, personal data, vendor and Apple files, build output, local media.
+.env
+.env.*
+!.env.example
+TRACKER_QUEUE.md
+.iosonand-verify
+tokens.json
+agent-prefs.json
+
+# The tracker CLI is read, never committed.
+cli.mjs
+
+# External checkouts and scratch research.
+refs/
+research/
+build/device-sources/
+vendor/
+firmware/
+ipsw/
+/ios*/
+*.ipsw
+
+# Build output.
+target/
+out/
+*.o
+*.obj
+*.a
+*.dylib
+*.so
+*.dll
+*.efi
+*.img
+*.bin
+*.elf
+
+# Logs, screenshots and recordings (local evidence; ask before uploading).
+logs/
+*.log
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.mp4
+*.mov
+*.wav
+*.raw
+
+# Device trees and vendor blobs.
+*.dtb
+*.dtbo
+*.mbn
+*.mdt
+*.b[0-9][0-9]
+*.tlv
+
+# OS noise.
+.DS_Store
+Thumbs.db
+*.swp
+*~

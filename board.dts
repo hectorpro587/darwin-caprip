@@ -1,0 +1,57 @@
+/dts-v1/;
+
+// motorola moto g(30). Started by tools/boards.py new from android.dts.
+// Every value here is to be checked against the device before it is relied on (Documentation/porting.md).
+/ {
+	name = "caprip";                        // what the loader puts in /chosen/darwin-board
+	description = "motorola moto g(30)";
+	soc = "sm6115";
+
+	// Nothing yet: a feature is listed once its driver has been seen to work on this board
+	// (Documentation/porting.md goes through them in the order to try).
+	features = <>;
+
+	// The panel: qcom,mdss_dsi_txd_ili9882n_652_video_v1 ("mipi_mot_vid_txd_ili9882n_652")
+	backlight {
+		type = "soft";                 // HakiOS OpenCore: "dcs" once soc.dtsi has gcc-disp-ahb-cbcr, dispcc-mdss-gdscr, dispcc-mdss-ahb-cbcr
+		// what the panel's node says, for then:
+		// type = "dcs";
+		// panel-mode = "video";
+		// min = <16>;
+		// max = <2047>;
+		// bytes = <2>;
+		// byte-order = "lsb-first";
+	};
+
+	// The keys on the PMICs, for the feature "buttons-pmic": SPMI slave << 8 | the high byte of the
+	// peripheral's registers.
+	buttons {
+		pon = <0x208>;
+		pon-name = "the PMI632's power-on block";
+		volume-up = <0x0c4>;
+		volume-up-name = "GPIO5 of the PM6125";
+	};
+
+	// The audio DSP, for the feature "adsp": its reserved memory is from the tree; the directory with
+	// this phone's adsp.mdt and its parts is yours to name (arch/arm64/boot/dts/_template/board.dts).
+	// adsp {
+		// firmware = "fw-audio-caprip";
+		// memory = <0x52200000>;
+		// memory-size = <0x01c00000>;
+	// };
+
+	// The microphones' codec, for the feature "mic-wcd938x": its reset pin is from the tree.
+	mic {
+		codec-reset = <92>;
+	};
+
+	loader {
+		fb-base = <0x5C000000>;       // the device tree's splash region
+	};
+
+	boot {
+		fastboot-product = "caprip";
+		cpus = <1>;
+		bootargs = "console_scale=2", "launchd_unsecure_cache=1", "thermal=0";
+	};
+};

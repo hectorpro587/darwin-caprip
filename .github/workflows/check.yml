@@ -1,0 +1,40 @@
+name: check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  rust:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tools/caprip-debug
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets -- -D warnings
+      - run: cargo test
+      - run: cargo build --release
+
+  hygiene:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: no vendor, Apple, build or media files tracked
+        run: |
+          set -euo pipefail
+          if git ls-files | grep -Ei '(^|/)(firmware|refs|research|target|logs|out)/|\.(img|ipsw|zip|mp4|mov|png|jpe?g|mbn|mdt|elf|tlv)$'; then
+            echo "a generated, vendor or media file is tracked" >&2
+            exit 1
+          fi
+      - name: no serial, token or obvious secret
+        run: |
+          set -euo pipefail
+          if git grep -nE 'ion_[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}' -- .; then
+            echo "a secret or the phone serial is in the tree" >&2
+            exit 1
+          fi

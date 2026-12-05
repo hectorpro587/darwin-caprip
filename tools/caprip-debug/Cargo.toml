@@ -1,0 +1,31 @@
+[package]
+name = "caprip-debug"
+version = "0.1.0"
+edition = "2024"
+description = "One debug CLI for the Darwin port on the motorola moto g(30) (caprip)"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/hectorpro587/darwin-caprip"
+rust-version = "1.85"
+
+[[bin]]
+name = "caprip-debug"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+chrono = { version = "0.4", features = ["serde"] }
+clap = { version = "4", features = ["derive", "env"] }
+dirs = "5"
+png = "0.17"
+regex = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tempfile = "3"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+which = "6"
+
+[profile.release]
+strip = true
+lto = "thin"
