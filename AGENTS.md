@@ -58,8 +58,10 @@ cargo run --manifest-path tools/caprip-debug/Cargo.toml -- qemu --duet
 cargo run --manifest-path tools/caprip-debug/Cargo.toml -- boot --secs 120   # asks first
 ```
 
-The current `out/caprip/boot.img` was packed before the caprip package was in the loader/kernel:
-`strings` on both shows no `caprip`. Do not present it as a caprip boot until it is rebuilt.
+The current `out/caprip/boot.img` carries the caprip build: both `loader.efi` and the kernel name
+`caprip`, and QEMU boots them to the OpenCore menu. It has **not** been booted on the phone yet,
+so `boot` stays `in-progress` until the phone's own log shows `platform caprip` and
+`board: caprip`.
 
 ## First-commit gate
 

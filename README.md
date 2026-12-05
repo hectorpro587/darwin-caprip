@@ -7,15 +7,15 @@ XT2129-1, codename `caprip`, Snapdragon 662 (SM6115, `bengal`), Adreno 610, 4 GB
 Repository: <https://github.com/hectorpro587/darwin-caprip>
 Tracker: <https://hackios.appaiproxy.com> (device slug `moto-g-30`)
 
-**Status (2026-12-05): port started. Nothing has booted on the phone yet.**
+**Status (2026-12-05): Phase 1 host proof done. Nothing has booted on the phone yet.**
 
 | Item | State |
 | --- | --- |
 | Device identified over adb | done (`caprip`, SM6115, Android 17 userdebug, bootloader unlocked) |
 | caprip device package (`board.dts`, `soc.dtsi`) | exists; `tools/boards.py check` passes |
-| caprip-aware loader + kernel | **not built yet** — the current binaries are the redwood build |
-| `boot.img` packed | exists (96 MiB), **not booted** |
-| QEMU proof | not run |
+| caprip-aware loader + kernel | built; both `name caprip` |
+| `boot.img` packed | exists (96 MiB, with a 4 MiB RAM disk), **not booted** |
+| QEMU proof | done: loader → kernel → `board: qemu-virt` → OpenCore menu in 6 s |
 | Phone boot (RAM only) | not attempted |
 | Touch / GPU / Wi-Fi / audio | not started |
 | Tracker repo/device | registered: `hectorpro587/darwin-caprip` → `moto-g-30` |

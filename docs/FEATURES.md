@@ -7,8 +7,9 @@ A feature is listed in `board.dts` only after its driver has been seen to work o
 
 | Area | Feature / boot arg | State | Blocker |
 | --- | --- | --- | --- |
-| Boot to loader | — | not booted | caprip-aware loader not built |
-| Boot to kernel log | — | not booted | caprip-aware kernel not built |
+| Boot to loader | — | host-proven (QEMU) | not booted on the phone |
+| Boot to kernel log | — | host-proven (QEMU) | not booted on the phone |
+| OpenCore menu / shell | `launchd_unsecure_cache=1` | host-proven (QEMU) | not booted on the phone |
 | Boot to SpringBoard | — | not started | needs Darwin user space from an IPSW |
 | Display / framebuffer | `loader { fb-base }` | EFI value set | unproven on the phone |
 | Backlight | `backlight { }` (`soft`) | not started | DCS offsets not filled |

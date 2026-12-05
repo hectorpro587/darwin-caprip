@@ -223,6 +223,35 @@ fn status(paths: &Paths, redactor: &Redactor) -> Result<()> {
         }
     );
 
+    println!("\nloader / kernel:");
+    for (label, path) in [("loader.efi", paths.loader()), ("kernel", paths.kernel())] {
+        if path.is_file() {
+            println!(
+                "  {label:<10} {}  {}",
+                path.display(),
+                if util::contains_bytes(&path, b"caprip") {
+                    "names caprip"
+                } else {
+                    "does NOT name caprip (built before the package: rebuild)"
+                }
+            );
+        } else {
+            println!("  {label:<10} missing: {}", path.display());
+        }
+    }
+    let ramdisk = paths.efi().join("OC/RamDisk/root.img");
+    match fs::metadata(&ramdisk) {
+        Ok(meta) => println!(
+            "  RAM disk   {}  ok ({})",
+            ramdisk.display(),
+            util::human_size(meta.len())
+        ),
+        Err(_) => println!(
+            "  RAM disk   missing: {} (the kernel stops at root mount)",
+            ramdisk.display()
+        ),
+    }
+
     println!("\nEFI:");
     let config = paths.efi().join("OC/config.plist");
     if config.exists() {

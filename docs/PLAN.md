@@ -238,7 +238,7 @@ and `--help` snapshots.
 | Phase | Goal | Work | Exit criterion (proof) | Tracker |
 | --- | --- | --- | --- | --- |
 | **0** | Repo + CLI + tracker | create repo; CLI; docs; skill; AGENTS; .gitignore; install rustup/gh; fix `ld64.lld`; `boards.py gen` | `cargo test` + `doctor` pass; first commit pushed; repo/device registered | `boot`, `touch`, `gpu`, `gles`, `wifi`, `audio`, `battery`, `thermal`, `stability` → `in-progress` |
-| **1** | Caprip-aware build + QEMU | `boards.py gen`; `arch/arm64/boot/build.sh`; `kernel/build.sh` (cctools); `opencore build/pack`; `opencore qemu --duet` | loader table and kernel contain `caprip`; QEMU log `board: caprip`; screenshot | `boot` stays `in-progress` |
+| **1** | Caprip-aware build + QEMU | `boards.py gen`; `arch/arm64/boot/build.sh`; `kernel/build.sh` (cctools); `opencore build/pack`; `opencore qemu --duet` | loader table and kernel contain `caprip`; QEMU log shows `platform qemu-virt`, `board: qemu-virt` and the OpenCore menu (the `caprip` row itself is proven by `status` + `boards.py`) | `boot` stays `in-progress` |
 | **2a** | Phone boot to loader/kernel log | `opencore boot --secs 120`; `opencore run`; `oem log`/screenshot | log shows `platform caprip`, `board: caprip`, kernel start; phone returns to Android | `boot` `in-progress`, `stability` `in-progress` |
 | **2b** | OpenCore menu/shell | `opencore root`; boot; `opencore shell --via usb` | menu + shell respond; screenshot | `boot` `in-progress` |
 | **2c** | Darwin / SpringBoard | download iPhone12,1 24B119 IPSW; `darwin/tools/unpack.sh`; `darwin/userland/root26-darwin.sh`; boot | lock screen / home screen; photo/video (ask first) | `boot` → `works` only after proof |

@@ -69,11 +69,16 @@ The first build is long. The kernel build needs the theos SDK and the Mach-O too
 ## Host proof before the phone
 
 ```sh
-cargo run -- qemu --duet --until "board: caprip" --screenshot out/qemu.png
+cargo run -- qemu --duet --until "board: qemu-virt"
 ```
 
-The QEMU run proves the loader and kernel contain and recognise the caprip row before anything is
-sent to the phone. A screenshot is local; ask before uploading it.
+QEMU's machine has its own framebuffer, so the loader takes it for `qemu-virt`, not `caprip`. The
+run proves that the loader and the kernel built here start, that the generated board table is
+consulted (`board: qemu-virt (QEMU virt (aarch64)): virtio`), that the RAM disk is mounted, and
+that OpenLaunchd reaches its menu. The `caprip` row itself is proven by
+`caprip-debug status` (`names caprip` in both binaries) and by `tools/boards.py status caprip`.
+
+A screenshot is local; ask before uploading it.
 
 ## Tests and gates
 

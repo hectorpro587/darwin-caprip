@@ -32,8 +32,8 @@ brings Android back. No partition is written.
 ```sh
 cd tools/caprip-debug
 
-# host proof first
-cargo run -- qemu --duet --until "board: caprip" --screenshot ../../out/qemu.png
+# host proof first (QEMU names its own machine qemu-virt)
+cargo run -- qemu --duet --until "board: qemu-virt"
 
 # RAM boot, asks first
 cargo run -- boot --secs 120
@@ -74,18 +74,31 @@ From `Documentation/porting.md`:
 If the kernel says `board: not one of the N this kernel knows`, the loader passed another name or
 the kernel was built without the caprip package.
 
-## Current gap (2026-12-05)
+## Phase 1 result (2026-12-05)
 
-`out/caprip/boot.img` is packed, but `strings` on both `loader.efi` and the kernel shows **no
-`caprip`**: they are the redwood build. The EFI is caprip (device tree and framebuffer), but the
-code that boots is not. The first real gate is:
+The loader and the kernel are now the caprip build: `caprip-debug status` reports `names caprip`
+for both, and `tools/boards.py status caprip` lists the package. `out/caprip/boot.img` (96 MiB)
+carries the loader, the kernel and a 4 MiB OpenLaunchd RAM disk.
 
-1. sync the package,
-2. `boards.py gen`,
-3. build loader + kernel,
-4. rebuild EFI and pack,
-5. prove `board: caprip` in QEMU,
-6. only then `fastboot boot` on the phone.
+Host proof, with the QEMU machine's own framebuffer:
+
+```
+platform qemu-virt
+Darwin Kernel Version 12377.121.6 ...
+board: qemu-virt (QEMU virt (aarch64)): virtio
+[1;1HOpenCore Boot Menu (HakiOS OpenCore 0.7.5)
+```
+
+The board row is chosen by the loader from the framebuffer base (`0x5c000000` on caprip), so the
+phone is the first place `board: caprip` can appear. The next gate is the first RAM-only boot:
+
+```sh
+cargo run -- boot --secs 120     # shows `fastboot boot ...` and asks first
+```
+
+Expected on the phone: `platform caprip`, then `board: caprip (motorola moto g(30), sm6115)`, then
+the OpenCore menu. SpringBoard needs the iPhone device-tree identity and the Darwin user space,
+which are not in this image yet; the loader was built with its placeholder identity.
 
 ## Recovery
 

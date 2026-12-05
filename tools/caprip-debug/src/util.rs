@@ -70,6 +70,16 @@ pub fn sha256_file(path: &Path) -> Result<String> {
     Ok(format!("{:x}", hasher.finalize()))
 }
 
+/// Whether a binary carries `needle`: the loader and the kernel name the board in their tables.
+pub fn contains_bytes(path: &Path, needle: &[u8]) -> bool {
+    if needle.is_empty() {
+        return false;
+    }
+    fs::read(path)
+        .map(|bytes| bytes.windows(needle.len()).any(|window| window == needle))
+        .unwrap_or(false)
+}
+
 pub fn human_size(bytes: u64) -> String {
     const UNITS: [&str; 5] = ["B", "KiB", "MiB", "GiB", "TiB"];
     let mut value = bytes as f64;
@@ -160,4 +170,19 @@ pub fn llvm_dir() -> Option<PathBuf> {
     which::which("clang")
         .ok()
         .and_then(|path| path.parent().map(Path::to_path_buf))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn finds_a_board_name_in_a_binary() {
+        let file = std::env::temp_dir().join(format!("caprip-debug-blob-{}", std::process::id()));
+        fs::write(&file, b"\x7fELF\x00caprip\x00").unwrap();
+        assert!(contains_bytes(&file, b"caprip"));
+        assert!(!contains_bytes(&file, b"redwood"));
+        assert!(!contains_bytes(&file, b""));
+        let _ = fs::remove_file(&file);
+    }
 }

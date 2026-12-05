@@ -9,7 +9,7 @@
 | Root unavailable (`adb root` disabled) | medium | `opencore log`/`dump --root` blocked | USB loader (`run`, `shell --via usb`); ask about root only if needed | `adb shell id -u` = 1000 |
 | Firmware not dumped | medium | GPU/Wi-Fi/audio blocked | extract from a local LineageOS `vendor.img`; never commit; enumerate exact files before claiming | OpenCore REPORT |
 | No Darwin user space (no RAM disk) | high for "home screen" | first boot stops at menu/shell | stage loader → kernel log → menu/shell → SpringBoard; download the IPSW only when needed | `opencore info` says RAM disk missing |
-| Loader/kernel are redwood, not caprip | **certain today** | first boot cannot work | sync package, `boards.py gen`, rebuild, QEMU-prove `board: caprip` | `strings` shows no `caprip` |
+| Loader/kernel built but never booted on the phone | high until the first boot | first boot may hang or differ from QEMU | RAM-only `fastboot boot`, 120 s window, USB log/screenshot, reboot to Android | QEMU proves the chain; phone log is the missing proof |
 | `ld64.lld` broken root-owned symlink | medium | kernel build fails | use `XNU_CLANG_DIR=/usr/lib/llvm-20/bin`; never touch the root-owned link | `ls -l` |
 | Toolchain: clang 18 vs 19+ | medium | kernel build warnings | `TOOLCHAIN=llvm`, LLVM 20 dir; `BUILD_WERROR=0` | `build.config.common` |
 | `fastboot boot` runs code from RAM | low | phone may hang | recovery power+volume down; never flash; ask before each boot | RAM-only policy |
