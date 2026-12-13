@@ -12,6 +12,7 @@ tree) or from the dump in `$OPENCORE_DIR/out/caprip/dump`. Nothing here is guess
 | SoC | SM6115 / Snapdragon 662 | `ro.soc.model` |
 | Platform | `bengal` | `ro.board.platform` |
 | ABI | arm64-v8a | `ro.product.cpu.abi` |
+| CPU topology | 4× Cortex-A53 (logical cores 0-3, MPIDR `0x000`-`0x003`) + 4× Cortex-A73 (cores 4-7, MPIDR `0x100`-`0x103`) | `cpu@` nodes in the dump's Android DT; PSCI tests in the loader |
 | RAM | 4 GB (`MemTotal` 3,816,520 kB) | `/proc/meminfo` |
 | Display | 720×1600, 90 Hz, 280 dpi | `wm size`, `wm density` |
 | Panel | `qcom,mdss_dsi_txd_ili9882n_652_video_v1` | Android device tree |

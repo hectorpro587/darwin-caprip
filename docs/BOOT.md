@@ -60,6 +60,60 @@ Direct OpenCore equivalents:
 "$OPENCORE_DIR/opencore" shell "$OPENCORE_DIR/out/caprip/EFI" --via usb
 ```
 
+The same debug entry points are also exposed through `caprip-debug`, which wraps the
+existing tools instead of reimplementing them:
+
+```sh
+# native boot: op10tool bootlog (USB command server; writes logs/bootlog-<boot>.txt)
+cargo run -- boot-log
+cargo run -- panic                  # newest boot only
+# hosted boot under Android: oneios-tool phone log / log panic over adb
+cargo run -- boot-log --hosted --follow
+cargo run -- panic --hosted
+# USB command server and adb staging
+cargo run -- ctl ping
+cargo run -- phone --help
+```
+
+## Screen and log findings (2026-12-13)
+
+- OpenDuet draws four progress stripes at the top of the framebuffer: white (start), blue
+  (MMU/page tables), green (payload/UEFI tables), yellow (about to call `loader.efi`). One RAM
+  boot reached all four; later boots of the same image reset before any stripe, so the early
+  boot is not reliable yet.
+- OpenDuet's `ConOut` writes text only to the UART. The HakiOS loader's `print` output is not
+  shown on the phone screen; the stripes are the only on-screen diagnostic.
+- `caprip` has no `logdump` partition. Its partition list has `logfs`, so `opencore log` cannot
+  work as documented. Nothing writes to `logfs`: the port stays RAM-only.
+- OpenDuet has no USB device-mode driver for the HakiOS loader's fastboot channel. The loader's
+  USB log path therefore cannot start under OpenDuet.
+- Mu-Silicium's `capripPkg` advertises Display, internal storage and USB Device Mode support.
+  A local Mu-Silicium build is being evaluated as the UEFI layer; HakiOS XNU, the caprip device
+  package and the RAM-only rule stay the same.
+
+### Mu-Silicium run (2026-12-13)
+
+- Built Mu-Silicium `main` (`08427148`) for `caprip` in `~/Mu-Silicium`; EDK2 rejects spaces in
+  `WORKSPACE`, so the checkout cannot live under this repository's path.
+- `fastboot boot` of the packed image reached the Mu-Silicium display, then the HakiOS loader.
+  The loader came up over USB as fastboot product `xnuloader`, board `caprip`.
+- Loader log over USB: `display 720 x 1600 at 5c000000`, `platform caprip`, `usb: started`.
+- The loader loaded the kernel at physical `a5004000..a6644000`, entry `fffffff0075824a8`,
+  and jumped to `a55824a8`. The kernel printed nothing and did not return.
+- `bootcpu=4`: PSCI `CPU_ON` for core 4 returned NOT_SUPPORTED. The loader stayed alive on
+  core 0 and returned its log, which is the useful failure.
+- `bootcpu=1`: the USB session disappeared. `oem run 1`: the phone reset.
+- The loader's core mapping assumed a flat `MPIDR = core << core_shift`. caprip is two
+  clusters of four (`0x000`-`0x003` and `0x100`-`0x103`), so `bootcpu=4` addressed the
+  nonexistent `0x400`, while `bootcpu=1` addressed the big core `0x100`. The loader now maps
+  logical cores through the cluster size (fixed 2026-12-13).
+- The kernel already has checkpoints (`start.s` 1-11, `arm_init.c` 30-52, display 53-57).
+  Checkpoint 1 runs before the MMU is on and faults by design; checkpoint 8 is after MMU
+  enable, and 10/11 are later. `oem run 8` did not return, so the first hang is before
+  checkpoint 8.
+- Next: boot the fixed loader and run the kernel on a real big core with checkpoint 8, then
+  bisect 8-10 if it returns.
+
 ## What success looks like
 
 From `Documentation/porting.md`:

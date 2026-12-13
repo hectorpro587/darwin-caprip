@@ -33,6 +33,10 @@ pub fn dispatch(cli: Cli) -> Result<()> {
         Command::Boot { image, secs, yes } => boot(&paths, image, secs, yes),
         Command::Run { secs } => run(&paths, secs),
         Command::Log { follow, out } => log(&paths, follow, out),
+        Command::BootLog { hosted, args } => boot_log(&paths, hosted, &args),
+        Command::Panic { hosted, args } => panic_log(&paths, hosted, &args),
+        Command::Ctl { args } => ctl(&paths, &args),
+        Command::Phone { args } => phone(&paths, &args),
         Command::Shot { out } => shot(&paths, out),
         Command::Shell { command } => shell(&paths, &command),
         Command::Qemu {
@@ -836,6 +840,58 @@ fn op10(paths: &Paths, args: &[String]) -> Result<()> {
     let refs: Vec<&str> = args.iter().map(String::as_str).collect();
     util::run_inherit(tool.to_string_lossy().as_ref(), &refs, None, &[])?;
     Ok(())
+}
+
+/// The native boot log is `op10tool bootlog`; a hosted boot under Android uses
+/// `oneios-tool phone log`. Both already capture and decode; this only chooses.
+fn boot_log(paths: &Paths, hosted: bool, args: &[String]) -> Result<()> {
+    let mut full = if hosted {
+        vec!["phone".to_string(), "log".to_string()]
+    } else {
+        vec!["bootlog".to_string()]
+    };
+    full.extend_from_slice(args);
+    if hosted {
+        oneios(paths, &full)
+    } else {
+        op10(paths, &full)
+    }
+}
+
+/// A panic is a boot log with the panic record; the hosted path has its own
+/// `log panic` decoder. Neither is reimplemented here.
+fn panic_log(paths: &Paths, hosted: bool, args: &[String]) -> Result<()> {
+    let mut full = if hosted {
+        vec!["log".to_string(), "panic".to_string()]
+    } else {
+        let mut v = vec!["bootlog".to_string()];
+        if !args
+            .iter()
+            .any(|arg| arg == "--count" || arg.starts_with("--count="))
+        {
+            v.push("--count".to_string());
+            v.push("1".to_string());
+        }
+        v
+    };
+    full.extend_from_slice(args);
+    if hosted {
+        oneios(paths, &full)
+    } else {
+        op10(paths, &full)
+    }
+}
+
+fn ctl(paths: &Paths, args: &[String]) -> Result<()> {
+    let mut full = vec!["ctl".to_string()];
+    full.extend_from_slice(args);
+    op10(paths, &full)
+}
+
+fn phone(paths: &Paths, args: &[String]) -> Result<()> {
+    let mut full = vec!["phone".to_string()];
+    full.extend_from_slice(args);
+    oneios(paths, &full)
 }
 
 fn oneios(paths: &Paths, args: &[String]) -> Result<()> {

@@ -10,8 +10,9 @@ fn help_lists_every_command() {
     assert!(output.status.success());
     let text = String::from_utf8_lossy(&output.stdout);
     for command in [
-        "doctor", "device", "status", "boot", "run", "log", "shot", "shell", "qemu", "build",
-        "dump", "firmware", "collect", "tracker", "opencore", "xl", "op10", "oneios",
+        "doctor", "device", "status", "boot", "run", "log", "boot-log", "panic", "ctl", "phone",
+        "shot", "shell", "qemu", "build", "dump", "firmware", "collect", "tracker", "opencore",
+        "xl", "op10", "oneios",
     ] {
         assert!(text.contains(command), "help is missing `{command}`");
     }

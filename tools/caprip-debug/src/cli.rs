@@ -79,6 +79,40 @@ pub enum Command {
         out: Option<PathBuf>,
     },
 
+    /// Capture and decode the last boot log (op10tool bootlog)
+    BootLog {
+        /// Hosted boot under Android: use oneios-tool phone log instead
+        #[arg(long)]
+        hosted: bool,
+        /// Arguments for op10tool bootlog or oneios-tool phone log
+        #[arg(trailing_var_arg = true, allow_hyphen_values = true)]
+        args: Vec<String>,
+    },
+
+    /// Fetch and symbolize the last panic (op10tool bootlog or oneios-tool log panic)
+    Panic {
+        /// Hosted boot under Android: use oneios-tool log panic instead
+        #[arg(long)]
+        hosted: bool,
+        /// Arguments for the wrapped command
+        #[arg(trailing_var_arg = true, allow_hyphen_values = true)]
+        args: Vec<String>,
+    },
+
+    /// Command to the negroni USB server (op10tool ctl)
+    Ctl {
+        /// Arguments for op10tool ctl
+        #[arg(trailing_var_arg = true, allow_hyphen_values = true)]
+        args: Vec<String>,
+    },
+
+    /// Stage and check images over adb (oneios-tool phone)
+    Phone {
+        /// Arguments for oneios-tool phone
+        #[arg(trailing_var_arg = true, allow_hyphen_values = true)]
+        args: Vec<String>,
+    },
+
     /// Save the phone's framebuffer as a PNG (loader/fastboot)
     Shot {
         /// Output PNG (default: opencore/out/NAME/logs/screen.png)

@@ -85,6 +85,6 @@
 		// No ufs: caprip stores on eMMC (sdhci@4744000), not on the UFS controller.
 		cores = <8>;                    // the cpu@ nodes
 		core-shift = <8>;               // where the core's number is in its reg: 8 for 0x000, 0x100 ..., 0 for 0, 1 ...
-		small-cores = <0x1>;            // optional: a bit for each core of the lowest capacity-dmips-mhz
+		small-cores = <0xf>;            // optional: a bit for each core of the lowest capacity-dmips-mhz (A53 cluster: 0-3)
 	};
 };
